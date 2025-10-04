@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kotlin Android Developer Roadmap 2025</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* Light slate background */
+        }
+        /* Custom scrollbar for aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #94a3b8; /* Slate 400 */
+            border-radius: 4px;
+        }
+        .roadmap-card {
+            transition: all 0.3s ease-in-out;
+        }
+        .content-hidden {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+        }
+        .roadmap-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 8px 0;
+            cursor: pointer;
+            user-select: none;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .roadmap-item:last-child {
+            border-bottom: none;
+        }
+        .roadmap-item:hover {
+            background-color: #f8fafc; /* Subtle hover effect */
+        }
+        .item-text {
+            flex-grow: 1;
+            padding-right: 12px;
+        }
+        .checkmark-icon {
+            opacity: 0;
+            margin-right: 8px;
+            transition: opacity 0.2s;
+            flex-shrink: 0;
+        }
+        .roadmap-item input[type="checkbox"]:checked ~ .checkmark-icon {
+            opacity: 1;
+        }
+        .roadmap-item input[type="checkbox"] {
+            display: none; /* Hide the native checkbox */
+        }
+    </style>
+    <!-- Lucide icons for visual appeal -->
+    <script type="module">
+        import { createIcons, Activity, ArrowDownCircle, CheckCircle, Code, Cpu, Layers, Zap, ClipboardList, TrendingUp, RefreshCcw } from 'https://cdn.jsdelivr.net/npm/lucide@latest/dist/esm/lucide.js';
+        createIcons({ icons: { Activity, ArrowDownCircle, CheckCircle, Code, Cpu, Layers, Zap, ClipboardList, TrendingUp, RefreshCcw } });
+    </script>
+</head>
+<body class="min-h-screen p-4 sm:p-8" onload="initializeRoadmap()">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-8 p-6 bg-white rounded-xl shadow-2xl shadow-blue-200 border-t-4 border-blue-600">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-800 tracking-tight flex items-center justify-center">
+                <i data-lucide="zap" class="w-8 h-8 mr-3 text-blue-600"></i>
+                Kotlin Android Developer Roadmap
+            </h1>
+            <p class="mt-2 text-xl text-gray-500 font-medium">From Fundamentals to Market-Ready Professional (2025)</p>
+            
+            <!-- Progress Tracker -->
+            <div class="mt-6">
+                <div class="flex justify-between items-center mb-1">
+                    <span class="text-sm font-semibold text-gray-700">Progress:</span>
+                    <span id="progress-percentage" class="text-lg font-bold text-blue-600">0%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div id="progress-bar" class="bg-green-500 h-3 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                </div>
+            </div>
+
+             <!-- Reset Button -->
+             <button onclick="resetChecklist()" class="mt-4 inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 shadow-sm transition-colors">
+                <i data-lucide="refresh-ccw" class="w-4 h-4 mr-2"></i>
+                Reset Progress
+            </button>
+        </header>
+
+        <!-- Main Roadmap Container -->
+        <main class="space-y-8">
+
+            <!-- Phase 0: Fundamentals -->
+            <div class="roadmap-phase">
+                <h2 class="text-3xl font-bold text-gray-700 mb-4 flex items-center">
+                    <i data-lucide="code" class="w-6 h-6 mr-2 text-indigo-600"></i>
+                    Phase 0: The Fundamentals
+                </h2>
+                <div class="space-y-4">
+                    <!-- Card 1: Programming Basics & IDE -->
+                    <div class="roadmap-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border-l-4 border-indigo-500" onclick="toggleContent(this)">
+                        <h3 class="text-xl font-semibold text-gray-800 cursor-pointer flex justify-between items-center">
+                            Programming Language & Environment
+                            <i data-lucide="arrow-down-circle" class="w-5 h-5 text-indigo-500 toggle-icon transition-transform"></i>
+                        </h3>
+                        <div class="content-hidden mt-3 text-gray-600">
+                            <ul class="list-none space-y-2 ml-4 pt-4 border-t border-gray-100">
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-kotlin-primary', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-kotlin-primary">
+                                    <span class="item-text font-medium text-gray-800">Kotlin (Primary): Advanced features (Delegates, Extension Functions, Coroutines basics, Scope functions: `let`, `run`, `apply`, `also`, `with`).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-java-legacy', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-java-legacy">
+                                    <span class="item-text">Java (Legacy): Basic readability for understanding older codebases.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-oop-dsa', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-oop-dsa">
+                                    <span class="item-text">The Fundamentals: Basics of OOP (Inheritance, Polymorphism), Data Structures and Algorithms (DSA) focusing on efficiency (O-notation).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-ide-tools', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-ide-tools">
+                                    <span class="item-text">Development IDE: Android Studio essentials (Layout Inspector, App/Method Tracing, Debugging tools).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-gradle', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-gradle">
+                                    <span class="item-text">Build System: What is and how to use **Gradle** (Dependencies, flavors, signing configs).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-git', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-git">
+                                    <span class="item-text">Version Control: Git (rebase, merge, cherry-pick), GitHub/GitLab, branching strategies (Gitflow, Trunk-based).</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 1: Core Android Architecture -->
+            <div class="roadmap-phase">
+                <h2 class="text-3xl font-bold text-gray-700 mb-4 flex items-center">
+                    <i data-lucide="layers" class="w-6 h-6 mr-2 text-red-600"></i>
+                    Phase 1: Core Android Architecture
+                </h2>
+                <div class="space-y-4">
+                    <!-- Card 2: App Components & Lifecycle -->
+                    <div class="roadmap-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border-l-4 border-red-500" onclick="toggleContent(this)">
+                        <h3 class="text-xl font-semibold text-gray-800 cursor-pointer flex justify-between items-center">
+                            App Components & Lifecycle
+                            <i data-lucide="arrow-down-circle" class="w-5 h-5 text-red-500 toggle-icon transition-transform"></i>
+                        </h3>
+                        <div class="content-hidden mt-3 text-gray-600">
+                            <ul class="list-none space-y-2 ml-4 pt-4 border-t border-gray-100">
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-components', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-components">
+                                    <span class="item-text">Key Components: **Activity**, **Service** (Foreground, Bound), **Broadcast Receiver**, **Content Provider**.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-intents', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-intents">
+                                    <span class="item-text">Communication: Intents (Implicit & Explicit), Intent Filters (Deep Links & App Links).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-lifecycle', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-lifecycle">
+                                    <span class="item-text">State Management: Activity Lifecycle, Saving/Restoring State (`onSaveInstanceState`), Tasks & Backstack (Launch Modes).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-fragments', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-fragments">
+                                    <span class="item-text">UI Modules: Understanding **Fragments**, lifecycle, and fragment-to-activity communication.</span>
+                                </li>
+                                <!-- ADDITION: ViewModel Lifecycle -->
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-viewmodel-lifecycle', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-viewmodel-lifecycle">
+                                    <span class="item-text">ViewModel & Lifecycle Awareness: Understanding ViewModel lifecycle and lifecycle-aware components.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Traditional UI (XML) -->
+                    <div class="roadmap-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border-l-4 border-red-500" onclick="toggleContent(this)">
+                        <h3 class="text-xl font-semibold text-gray-800 cursor-pointer flex justify-between items-center">
+                            Traditional UI/UX (XML Layouts)
+                            <i data-lucide="arrow-down-circle" class="w-5 h-5 text-red-500 toggle-icon transition-transform"></i>
+                        </h3>
+                        <div class="content-hidden mt-3 text-gray-600">
+                            <ul class="list-none space-y-2 ml-4 pt-4 border-t border-gray-100">
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-constraintlayout', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-constraintlayout">
+                                    <span class="item-text">Core Layouts: **ConstraintLayout** (Chains, Guidelines, Barriers), LinearLayout, FrameLayout.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-views', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-views">
+                                    <span class="item-text">Elements/Views: TextView, EditText, Buttons, Material Design Components. Using **ViewBinding** for safe view access.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-recyclerview', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-recyclerview">
+                                    <span class="item-text">Complex Lists: Mastering the **RecyclerView** (DiffUtil, ListAdapter, custom ItemDecorations).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-xml-navigation', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-xml-navigation">
+                                    <span class="item-text">Navigation: Bottom Navigation View, Drawer Layout, and basic view Animations.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2: The Modern Jetpack Era -->
+            <div class="roadmap-phase">
+                <h2 class="text-3xl font-bold text-gray-700 mb-4 flex items-center">
+                    <i data-lucide="cpu" class="w-6 h-6 mr-2 text-blue-600"></i>
+                    Phase 2: The Modern Jetpack Era
+                </h2>
+                <div class="space-y-4">
+
+                    <!-- Card 4: Jetpack Compose Deep Dive -->
+                    <div class="roadmap-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border-l-4 border-blue-500" onclick="toggleContent(this)">
+                        <h3 class="text-xl font-semibold text-gray-800 cursor-pointer flex justify-between items-center">
+                            Jetpack Compose Mastery
+                            <i data-lucide="arrow-down-circle" class="w-5 h-5 text-blue-500 toggle-icon transition-transform"></i>
+                        </h3>
+                        <div class="content-hidden mt-3 text-gray-600">
+                            <h4 class="font-bold text-gray-900 mt-2">Market-Ready Focus:</h4>
+                            <ul class="list-none space-y-2 ml-4 pt-2">
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-compose-fundamentals', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-compose-fundamentals">
+                                    <span class="item-text">**Declarative UI Fundamentals:** Composables, Modifiers, theming (Material 3), and slot APIs.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-compose-state', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-compose-state">
+                                    <span class="item-text">**State Management:** `remember`, `MutableState`, **State Hoisting** (Crucial concept), collecting **Flows** (`collectAsState`).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-compose-effects', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-compose-effects">
+                                    <span class="item-text">**Side Effects:** Using `LaunchedEffect`, `rememberCoroutineScope`, `DisposableEffect` for safe asynchronous work within Composables.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-compose-perf', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-compose-perf">
+                                    <span class="item-text">**Performance:** Understanding **Recomposition**, using the Compose Compiler Report, and applying `@Stable`/`@Immutable` for optimization.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-compose-adaptive', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-compose-adaptive">
+                                    <span class="item-text">**Adaptive UI:** Using **Window Size Classes** to build responsive layouts for large screens (tablets, foldables).</span>
+                                </li>
+                                <!-- ADDITION: Compose Navigation -->
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-compose-navigation', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-compose-navigation">
+                                    <span class="item-text">Compose Navigation: Navigation-Compose library, managing backstack, and deep links in Compose.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: Jetpack Libraries & Data -->
+                    <div class="roadmap-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border-l-4 border-blue-500" onclick="toggleContent(this)">
+                        <h3 class="text-xl font-semibold text-gray-800 cursor-pointer flex justify-between items-center">
+                            Jetpack Libraries & Data Persistence
+                            <i data-lucide="arrow-down-circle" class="w-5 h-5 text-blue-500 toggle-icon transition-transform"></i>
+                        </h3>
+                        <div class="content-hidden mt-3 text-gray-600">
+                            <ul class="list-none space-y-2 ml-4 pt-4 border-t border-gray-100">
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-jetpack-navigation', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-jetpack-navigation">
+                                    <span class="item-text">Navigation: **Navigation Components** (Safe Args) and **Navigation-Compose**.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-room', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-room">
+                                    <span class="item-text">Storage (Modern): **Room Database** (DAOs, Type Converters, Migrations).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-datastore', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-datastore">
+                                    <span class="item-text">Storage (Simple): **DataStore** (Proto and Preferences, replacing Shared Preferences).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-workmanager', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-workmanager">
+                                    <span class="item-text">Background Work: **WorkManager** (Constraints, Chaining, One-time/Periodic work).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-widgets', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-widgets">
+                                    <span class="item-text">App Shortcuts, App Widgets, and Glance for Compose-based Widgets.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3: Scaling the Application -->
+            <div class="roadmap-phase">
+                <h2 class="text-3xl font-bold text-gray-700 mb-4 flex items-center">
+                    <i data-lucide="activity" class="w-6 h-6 mr-2 text-purple-600"></i>
+                    Phase 3: Scaling the Application
+                </h2>
+                <div class="space-y-4">
+                    <!-- Card 6: Architecture & DI -->
+                    <div class="roadmap-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border-l-4 border-purple-500" onclick="toggleContent(this)">
+                        <h3 class="text-xl font-semibold text-gray-800 cursor-pointer flex justify-between items-center">
+                            Architecture, DI & Data Flow
+                            <i data-lucide="arrow-down-circle" class="w-5 h-5 text-purple-500 toggle-icon transition-transform"></i>
+                        </h3>
+                        <div class="content-hidden mt-3 text-gray-600">
+                            <ul class="list-none space-y-2 ml-4 pt-4 border-t border-gray-100">
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-mvvm', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-mvvm">
+                                    <span class="item-text">**Architectural Patterns:** **MVVM** (Model-View-ViewModel - Industry Standard), MVI (Model-View-Intent).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-repository', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-repository">
+                                    <span class="item-text">**Design Patterns:** Repository Pattern (Single source of truth), Builder, Factory, Observer.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-hilt', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-hilt">
+                                    <span class="item-text">**Dependency Injection:** **Hilt** (Official recommendation: Modules, Components, Binds, Qualifiers), Dagger, Koin.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-coroutines-flow', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-coroutines-flow">
+                                    <span class="item-text">**Asynchronism:** Kotlin **Coroutines** (Dispatchers, **Structured Concurrency**), **StateFlow** and **SharedFlow** for hot/cold data streaming.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-retrofit', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-retrofit">
+                                    <span class="item-text">**Networking:** Retrofit (Converters, Call Adapters), OkHttp (Caching, **Interceptors** for logging/auth), Apollo-Android (GraphQL).</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 7: Modularization -->
+                    <div class="roadmap-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border-l-4 border-purple-500" onclick="toggleContent(this)">
+                        <h3 class="text-xl font-semibold text-gray-800 cursor-pointer flex justify-between items-center">
+                            Project Modularization & Build Optimization
+                            <i data-lucide="arrow-down-circle" class="w-5 h-5 text-purple-500 toggle-icon transition-transform"></i>
+                        </h3>
+                        <div class="content-hidden mt-3 text-gray-600">
+                            <h4 class="font-bold text-gray-900 mt-2">Market-Ready Focus:</h4>
+                            <ul class="list-none space-y-2 ml-4 pt-2">
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-feature-modules', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-feature-modules">
+                                    <span class="item-text">**Feature Modules:** Creating `app`, `core`, `:data`, and feature-specific modules (e.g., `:feature:checkout`) to enforce separation of concerns.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-kotlin-dsl', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-kotlin-dsl">
+                                    <span class="item-text">**Build Scripts:** Transitioning to and utilizing **Gradle Kotlin DSL** (`.kts`) for better type-safety and IDE support.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-version-catalogs', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-version-catalogs">
+                                    <span class="item-text">**Dependency Management:** Implementing **Version Catalogs** (`.toml`) for centralized and shared dependency versions.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-build-perf', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-build-perf">
+                                    <span class="item-text">**Build Performance:** Optimizing build times with **Build Cache**, **Configuration Avoidance**, and Convention Plugins.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- ADDITION: New card for Security & Performance -->
+                    <div class="roadmap-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border-l-4 border-purple-500" onclick="toggleContent(this)">
+                        <h3 class="text-xl font-semibold text-gray-800 cursor-pointer flex justify-between items-center">
+                            Security & Performance Optimization
+                            <i data-lucide="arrow-down-circle" class="w-5 h-5 text-purple-500 toggle-icon transition-transform"></i>
+                        </h3>
+                        <div class="content-hidden mt-3 text-gray-600">
+                            <ul class="list-none space-y-2 ml-4 pt-4 border-t border-gray-100">
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-security-basics', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-security-basics">
+                                    <span class="item-text">Security: SSL pinning, encrypted storage (Jetpack Security), biometric authentication, and ProGuard/R8 obfuscation.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-performance-optimization', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-performance-optimization">
+                                    <span class="item-text">Performance: Memory management, reducing battery consumption, startup time optimization, and optimizing layouts (Overdraw, Hierarchy Viewer).</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- END OF NEW CARD -->
+                </div>
+            </div>
+
+            <!-- Phase 4: Professional Readiness & Deployment -->
+            <div class="roadmap-phase">
+                <h2 class="text-3xl font-bold text-gray-700 mb-4 flex items-center">
+                    <i data-lucide="clipboard-list" class="w-6 h-6 mr-2 text-green-600"></i>
+                    Phase 4: Professional Readiness & Deployment
+                </h2>
+                <div class="space-y-4">
+                    <!-- Card 8: Testing & Debugging -->
+                    <div class="roadmap-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border-l-4 border-green-500" onclick="toggleContent(this)">
+                        <h3 class="text-xl font-semibold text-gray-800 cursor-pointer flex justify-between items-center">
+                            Testing, Quality & Debugging
+                            <i data-lucide="arrow-down-circle" class="w-5 h-5 text-green-500 toggle-icon transition-transform"></i>
+                        </h3>
+                        <div class="content-hidden mt-3 text-gray-600">
+                            <ul class="list-none space-y-2 ml-4 pt-4 border-t border-gray-100">
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-unit-testing', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-unit-testing">
+                                    <span class="item-text">**Unit Testing:** **JUnit** (Logic), Mockito/Mockk (Mocking dependencies), **Robolectric** (JVM-based UI testing).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-ui-testing', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-ui-testing">
+                                    <span class="item-text">**Integration/UI Testing:** **Espresso** (Instrumentation tests), **Compose Testing** APIs (Semantics).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-profiler', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-profiler">
+                                    <span class="item-text">**Debugging Tools:** Logcat, Debugger, **Android Studio Profiler** (CPU, Memory, Network tracing).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-linting', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-linting">
+                                    <span class="item-text">**Linting & Quality:** Ktlint, Detekt (Static analysis), **Jetpack Benchmark** (Performance measurement).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-diagnostics', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-diagnostics">
+                                    <span class="item-text">**Diagnostics:** Leak Canary (Memory Leaks), Chucker (Network traffic inspection), Timber (Advanced Logging).</span>
+                                </li>
+                                <!-- ADDITION: Architecture Testing -->
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-testing-architecture', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-testing-architecture">
+                                    <span class="item-text">Architecture Testing: Testing ViewModels, Repositories, and Use Cases.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 9: Services & Distribution -->
+                    <div class="roadmap-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border-l-4 border-green-500" onclick="toggleContent(this)">
+                        <h3 class="text-xl font-semibold text-gray-800 cursor-pointer flex justify-between items-center">
+                            Common Services & Deployment
+                            <i data-lucide="arrow-down-circle" class="w-5 h-5 text-green-500 toggle-icon transition-transform"></i>
+                        </h3>
+                        <div class="content-hidden mt-3 text-gray-600">
+                            <ul class="list-none space-y-2 ml-4 pt-4 border-t border-gray-100">
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-firebase-core', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-firebase-core">
+                                    <span class="item-text">**Firebase Core:** Authentication, **Firestore** (Database), Cloud Messaging (FCM).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-firebase-quality', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-firebase-quality">
+                                    <span class="item-text">**Firebase Quality:** Crashlytics, Remote Config, A/B Testing.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-google-services', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-google-services">
+                                    <span class="item-text">**Google Services:** Google Admob (Monetization), Google Maps, Google Play Services integration.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-distribution-playstore', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-distribution-playstore">
+                                    <span class="item-text">**Distribution:** Signing (App Bundles/APK), **Google Play Console** setup, Alpha/Beta tracks.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-accessibility', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-accessibility">
+                                    <span class="item-text">**Accessibility:** Understanding TalkBack, Content Descriptions, and ensuring high contrast/large touch targets (WCAG standards).</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 10: CI/CD -->
+                    <div class="roadmap-card bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border-l-4 border-green-500" onclick="toggleContent(this)">
+                        <h3 class="text-xl font-semibold text-gray-800 cursor-pointer flex justify-between items-center">
+                            Continuous Integration & Delivery (CI/CD)
+                            <i data-lucide="trending-up" class="w-5 h-5 text-green-500 toggle-icon transition-transform"></i>
+                        </h3>
+                        <div class="content-hidden mt-3 text-gray-600">
+                            <h4 class="font-bold text-gray-900 mt-2">Market-Ready Focus:</h4>
+                            <ul class="list-none space-y-2 ml-4 pt-2">
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-ci-automation', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-ci-automation">
+                                    <span class="item-text">**Automation Setup:** Setting up a CI pipeline (e.g., GitHub Actions, GitLab CI, or Jenkins).</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-ci-build', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-ci-build">
+                                    <span class="item-text">**Automated Build Tasks:** Automatically running Unit Tests, Linting, and generating release/debug artifacts.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-ci-signing', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-ci-signing">
+                                    <span class="item-text">**Secure Code Signing:** Handling sensitive signing keys securely within the CI environment.</span>
+                                </li>
+                                <li class="roadmap-item" onclick="toggleChecklist('topic-ci-delivery', event)">
+                                    <i data-lucide="check-circle" class="checkmark-icon w-5 h-5 text-green-500"></i>
+                                    <input type="checkbox" id="topic-ci-delivery">
+                                    <span class="item-text">**Delivery:** Integrating with **Firebase Distribution** for seamless internal testing and automated deployment to Google Play.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        
+        <!-- Footer / Call to Action -->
+        <footer class="mt-12 text-center p-6 bg-gray-200 rounded-xl shadow-inner border border-gray-300">
+            <p class="text-gray-700 font-medium">This roadmap covers all aspects of modern Android development. Keep your progress tracked here and focus on building high-quality, maintainable apps!</p>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript for Toggle, Checklist, and Progress Functionality -->
+    <script>
+        const STORAGE_PREFIX = 'android_roadmap_';
+        let totalItems = 0;
+
+        // Global function to toggle the expansion of a roadmap card
+        function toggleContent(card) {
+            const content = card.querySelector('.content-hidden');
+            const icon = card.querySelector('.toggle-icon');
+
+            // Find all content-hidden blocks to calculate total scrollHeight
+            const ul = content.querySelector('ul');
+            const contentHeight = ul ? ul.scrollHeight + 50 : 0; // Add padding
+
+            if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                // Collapse the content
+                content.style.maxHeight = '0px';
+                icon.classList.remove('rotate-180');
+            } else {
+                // Expand the content
+                content.style.maxHeight = contentHeight + "px";
+                icon.classList.add('rotate-180');
+            }
+        }
+
+        // Global function to update the progress bar
+        function updateProgressBar() {
+            const completedItems = Array.from(document.querySelectorAll('.roadmap-item input[type="checkbox"]'))
+                                      .filter(checkbox => checkbox.checked).length;
+            
+            if (totalItems === 0) {
+                // Recalculate total items if necessary (e.g., after initial load or if structure changed)
+                totalItems = document.querySelectorAll('.roadmap-item input[type="checkbox"]').length;
+                if (totalItems === 0) {
+                    document.getElementById('progress-percentage').textContent = '0%';
+                    document.getElementById('progress-bar').style.width = '0%';
+                    return;
+                }
+            }
+
+            const percentage = Math.round((completedItems / totalItems) * 100);
+            
+            const progressBar = document.getElementById('progress-bar');
+            const progressPercentage = document.getElementById('progress-percentage');
+
+            progressPercentage.textContent = `${percentage}%`;
+            progressBar.style.width = `${percentage}%`;
+
+             // Change color based on completion for extra motivation
+            if (percentage < 33) {
+                 progressBar.className = 'bg-red-500 h-3 rounded-full transition-all duration-500 ease-out';
+            } else if (percentage < 66) {
+                progressBar.className = 'bg-yellow-500 h-3 rounded-full transition-all duration-500 ease-out';
+            } else if (percentage < 100) {
+                progressBar.className = 'bg-blue-500 h-3 rounded-full transition-all duration-500 ease-out';
+            } else {
+                 progressBar.className = 'bg-green-500 h-3 rounded-full transition-all duration-500 ease-out';
+            }
+        }
+
+        // Global function to toggle the checklist item state
+        function toggleChecklist(id, event) {
+            // Prevent the click event from propagating to the parent 'roadmap-card' toggle function
+            event.stopPropagation();
+
+            const checkbox = document.getElementById(id);
+            if (checkbox) {
+                // Toggle the checkbox state
+                checkbox.checked = !checkbox.checked;
+
+                // Update localStorage
+                localStorage.setItem(STORAGE_PREFIX + id, checkbox.checked ? 'completed' : 'pending');
+
+                // Update visual checkmark
+                const item = checkbox.closest('.roadmap-item');
+                const checkIcon = item.querySelector('.checkmark-icon');
+                if (checkbox.checked) {
+                    checkIcon.style.opacity = '1';
+                } else {
+                    checkIcon.style.opacity = '0';
+                }
+
+                updateProgressBar();
+            }
+        }
+
+        // Global function to load the checklist state from localStorage on page load
+        function loadChecklistState() {
+            const items = document.querySelectorAll('.roadmap-item input[type="checkbox"]');
+            totalItems = items.length; // Set total items count
+            
+            items.forEach(checkbox => {
+                const id = checkbox.id;
+                const state = localStorage.getItem(STORAGE_PREFIX + id);
+
+                if (state === 'completed') {
+                    checkbox.checked = true;
+                } else {
+                    checkbox.checked = false;
+                }
+                
+                // Manually update the visual icon opacity based on the loaded state
+                const item = checkbox.closest('.roadmap-item');
+                const checkIcon = item.querySelector('.checkmark-icon');
+                if (checkIcon) {
+                    checkIcon.style.opacity = checkbox.checked ? '1' : '0';
+                }
+            });
+            updateProgressBar();
+        }
+
+        // Global function to reset all progress
+        function resetChecklist() {
+            if (window.confirm("Are you sure you want to reset all your progress? This action cannot be undone.")) {
+                const items = document.querySelectorAll('.roadmap-item input[type="checkbox"]');
+                items.forEach(checkbox => {
+                    checkbox.checked = false;
+                    localStorage.removeItem(STORAGE_PREFIX + checkbox.id);
+                    // Update visual icon
+                    const item = checkbox.closest('.roadmap-item');
+                    const checkIcon = item.querySelector('.checkmark-icon');
+                    if (checkIcon) {
+                        checkIcon.style.opacity = '0';
+                    }
+                });
+                updateProgressBar();
+            }
+        }
+
+        // Initialize roadmap state (load state and calculate initial progress)
+        function initializeRoadmap() {
+            loadChecklistState();
+        }
+    </script>
+
+</body>
+</html>
